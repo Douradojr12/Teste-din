@@ -16,6 +16,7 @@ import type { IngredientDef, RecipeDef } from '../content/types';
 import { computeNutrition, type IngredientNutrients } from '../src/lib/domain/nutrition';
 import { toGrams } from '../src/lib/domain/units';
 import { CATEGORY_DEFS } from '../src/lib/domain/labels';
+import { deriveCategories } from '../src/lib/domain/categories';
 
 const ROOT = join(__dirname, '..');
 const errors: string[] = [];
@@ -103,19 +104,6 @@ function uuidFrom(seed: string): string {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
-const VEG_EXCLUDE = ['carne_vermelha', 'porco', 'aves', 'peixe', 'frutos_do_mar', 'gelatina'];
-const OCCASION_TO_CATEGORY: Record<string, string> = {
-  cafe_manha: 'cafe-da-manha',
-  almoco: 'almoco',
-  jantar: 'jantar',
-  lanche_manha: 'lanches',
-  cafe_tarde: 'lanches',
-  sobremesa: 'sobremesas',
-  pre_treino: 'pre-treino',
-  pos_treino: 'pos-treino',
-  marmita: 'marmitas',
-};
-
 const slugs = new Set<string>();
 const built: BuiltRecipe[] = [];
 
@@ -150,16 +138,9 @@ for (const def of RECIPES) {
   );
   if (!nutrition.complete) warnings.push(`${where}: nutrição incompleta.`);
 
-  // Categorias derivadas por regras explícitas
-  const cats = new Set<string>();
-  for (const o of def.occasions) if (OCCASION_TO_CATEGORY[o]) cats.add(OCCASION_TO_CATEGORY[o]);
+  // Categorias derivadas por regras explícitas (src/lib/domain/categories.ts)
   const required = lines.filter((l) => !l.optional).map((l) => ingredients.get(l.ingredientId)!.def);
-  const flags = new Set(required.flatMap((d) => d.flags ?? []));
-  if (nutrition.protein_g >= 20 || (nutrition.kcal > 0 && (nutrition.protein_g * 4) / nutrition.kcal >= 0.3 && nutrition.protein_g >= 12)) cats.add('proteicas');
-  if (nutrition.costComplete && nutrition.cost <= 5) cats.add('economicas');
-  if (def.prep + def.cook + (def.rest ?? 0) <= 15) cats.add('rapidas');
-  if (!VEG_EXCLUDE.some((f) => flags.has(f as never))) cats.add('vegetarianas');
-  if (!flags.has('origem_animal')) cats.add('veganas');
+  const cats = new Set(deriveCategories({ occasions: def.occasions, totalMinutes: def.prep + def.cook + (def.rest ?? 0), requiredFlags: required.flatMap((d) => d.flags ?? []), nutrition }));
 
   built.push({ def, id: uuidFrom(`recipe:${def.slug}`), lines, categories: [...cats], nutrition });
 }

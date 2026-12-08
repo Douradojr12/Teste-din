@@ -11,15 +11,21 @@
     "test": "vitest run",
     "seed:build": "tsx scripts/build-seed.ts",
     "db:start": "supabase start -x studio,imgproxy,edge-runtime,logflare,vector,realtime,postgres-meta,supavisor",
-    "db:reset": "npm run seed:build && supabase db reset"
+    "db:reset": "npm run seed:build && supabase db reset",
+    "mock:mp": "tsx scripts/mock-mercadopago.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.0",
     "clsx": "^2.1.1",
+    "lucide-react": "^1.89.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
