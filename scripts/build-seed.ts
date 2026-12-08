@@ -8,7 +8,7 @@
  * Uso: npm run seed:build
  */
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { INGREDIENTS } from '../content/ingredients';
 import { RECIPES } from '../content/recipes';
@@ -153,6 +153,14 @@ const n = (v: number | null | undefined) => (v == null ? 'null' : String(v));
 const arr = (xs: readonly string[] | undefined) => (xs && xs.length ? `array[${xs.map(q).join(', ')}]::text[]` : `'{}'::text[]`);
 const json = (v: unknown) => `${q(JSON.stringify(v))}::jsonb`;
 
+// Imagens ilustrativas versionadas em public/fotos/receitas/<slug>.webp (geradas por IA; ver README)
+const AI_CREDIT = 'Imagem ilustrativa gerada por IA. O prato preparado pode ter aparência diferente.';
+function imageCols(d: RecipeDef): string[] {
+  const file = `fotos/receitas/${d.slug}.webp`;
+  if (!existsSync(join(ROOT, 'public', file))) return ['null', 'null', 'null'];
+  return [q(`/${file}`), q(`${d.title} (ilustração)`), q(AI_CREDIT)];
+}
+
 const out: string[] = [];
 out.push('-- Gerado por scripts/build-seed.ts — não edite à mão. Rode `npm run seed:build`.');
 out.push(`-- ${INGREDIENTS.length} ingredientes, ${built.length} receitas.`);
@@ -185,9 +193,10 @@ for (const b of built) {
   out.push(`\n-- ${d.title}`);
   out.push(`delete from public.recipes where slug = ${q(d.slug)} and id <> ${q(b.id)};`);
   out.push(
-    `insert into public.recipes (id, slug, title, description, cover_tone, servings, prep_minutes, cook_minutes, rest_minutes, difficulty, occasions, methods, taste, complexity, utensils, to_taste, is_free, featured, status) values (` +
-      [q(b.id), q(d.slug), q(d.title), q(d.description), q(d.tone ?? 'verde'), n(d.servings), n(d.prep), n(d.cook), n(d.rest ?? 0), q(d.difficulty), arr(d.occasions), arr(d.methods), q(d.taste), q(d.complexity ?? 'simples'), arr(d.utensils), arr(d.toTaste), String(!!d.free), String(!!d.featured), `'published'`].join(', ') +
-      `) on conflict (id) do update set slug = excluded.slug, title = excluded.title, description = excluded.description, cover_tone = excluded.cover_tone, servings = excluded.servings, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, rest_minutes = excluded.rest_minutes, difficulty = excluded.difficulty, occasions = excluded.occasions, methods = excluded.methods, taste = excluded.taste, complexity = excluded.complexity, utensils = excluded.utensils, to_taste = excluded.to_taste, is_free = excluded.is_free;`,
+    `insert into public.recipes (id, slug, title, description, cover_tone, servings, prep_minutes, cook_minutes, rest_minutes, difficulty, occasions, methods, taste, complexity, utensils, to_taste, is_free, featured, status, image_url, image_alt, image_credit) values (` +
+      [q(b.id), q(d.slug), q(d.title), q(d.description), q(d.tone ?? 'verde'), n(d.servings), n(d.prep), n(d.cook), n(d.rest ?? 0), q(d.difficulty), arr(d.occasions), arr(d.methods), q(d.taste), q(d.complexity ?? 'simples'), arr(d.utensils), arr(d.toTaste), String(!!d.free), String(!!d.featured), `'published'`, ...imageCols(d)].join(', ') +
+      // Imagem: não sobrescreve uma imagem já enviada pelo admin
+      `) on conflict (id) do update set image_credit = case when public.recipes.image_url is null then excluded.image_credit else public.recipes.image_credit end, image_alt = case when public.recipes.image_url is null then excluded.image_alt else public.recipes.image_alt end, image_url = coalesce(public.recipes.image_url, excluded.image_url), slug = excluded.slug, title = excluded.title, description = excluded.description, cover_tone = excluded.cover_tone, servings = excluded.servings, prep_minutes = excluded.prep_minutes, cook_minutes = excluded.cook_minutes, rest_minutes = excluded.rest_minutes, difficulty = excluded.difficulty, occasions = excluded.occasions, methods = excluded.methods, taste = excluded.taste, complexity = excluded.complexity, utensils = excluded.utensils, to_taste = excluded.to_taste, is_free = excluded.is_free;`,
   );
   out.push(`delete from public.recipe_ingredients where recipe_id = ${q(b.id)};`);
   b.lines.forEach((l, i) => {

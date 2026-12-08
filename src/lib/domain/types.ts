@@ -38,6 +38,7 @@ export interface CatalogRecipe {
   description: string;
   image_url: string | null;
   image_alt: string | null;
+  image_credit: string | null;
   cover_tone: string;
   servings: number;
   prep_minutes: number;

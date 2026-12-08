@@ -42,7 +42,7 @@ export function loadCatalog() {
     }));
     return buildRecipe(
       {
-        id: `r${idx}`, slug: def.slug, title: def.title, description: def.description, image_url: null, image_alt: null,
+        id: `r${idx}`, slug: def.slug, title: def.title, description: def.description, image_url: null, image_alt: null, image_credit: null,
         cover_tone: def.tone ?? 'verde', servings: def.servings, prep_minutes: def.prep, cook_minutes: def.cook, rest_minutes: def.rest ?? 0,
         difficulty: def.difficulty, occasions: [...def.occasions], methods: [...def.methods], taste: def.taste,
         complexity: 'simples', utensils: [...def.utensils], to_taste: [], is_free: false, featured: false, status: 'published',

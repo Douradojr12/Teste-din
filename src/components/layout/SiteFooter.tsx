@@ -9,7 +9,7 @@ export function SiteFooter() {
           <Logo light />
           <p className="mt-3 max-w-xs text-sm">{SLOGAN}</p>
           <p className="mt-6 max-w-sm text-xs leading-relaxed text-cream/55">
-            As receitas e informações nutricionais têm caráter informativo e não substituem acompanhamento de nutricionista ou médico.
+            As receitas e informações nutricionais têm caráter informativo e não substituem acompanhamento de nutricionista ou médico. As imagens dos pratos são ilustrações geradas por IA, salvo indicação.
           </p>
         </div>
         <div>

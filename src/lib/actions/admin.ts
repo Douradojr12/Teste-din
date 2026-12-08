@@ -49,6 +49,7 @@ const recipeSchema = z.object({
   featured: z.boolean(),
   status: z.enum(['draft', 'published']),
   image_alt: z.string().max(200).nullable(),
+  image_credit: z.string().max(200).nullable(),
 });
 
 const lineSchema = z.object({
@@ -89,6 +90,7 @@ export async function saveRecipe(_: AdminState, form: FormData): Promise<AdminSt
     featured: form.get('featured') === 'on',
     status: form.get('status'),
     image_alt: String(form.get('image_alt') ?? '').trim() || null,
+    image_credit: String(form.get('image_credit') ?? '').trim() || null,
   });
   if (!parsed.success) return { error: parsed.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`)[0] };
   const r = parsed.data;
@@ -140,6 +142,8 @@ export async function saveRecipe(_: AdminState, form: FormData): Promise<AdminSt
     image_url = db.storage.from('recipe-images').getPublicUrl(path).data.publicUrl;
   }
   if (form.get('remove_image') === 'on') image_url = null;
+  // Sem imagem não há crédito a exibir
+  if (image_url === null) r.image_credit = null;
 
   const row = { ...r, ...(image_url !== undefined ? { image_url } : {}) };
   const saved = id

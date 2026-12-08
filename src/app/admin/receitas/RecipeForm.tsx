@@ -13,7 +13,7 @@ export interface RecipeFormValues {
   id?: string;
   title: string; slug: string; description: string; servings: number; prep_minutes: number; cook_minutes: number; rest_minutes: number;
   difficulty: string; taste: string; complexity: string; cover_tone: string; occasions: string[]; methods: string[]; utensils: string[]; to_taste: string[];
-  is_free: boolean; featured: boolean; status: string; image_url: string | null; image_alt: string | null;
+  is_free: boolean; featured: boolean; status: string; image_url: string | null; image_alt: string | null; image_credit: string | null;
   lines: FormLine[]; steps: string[]; tips: string[]; substitutions: string[]; storage: string; shelf_life: string;
 }
 
@@ -56,7 +56,7 @@ export function RecipeForm({ initial, ingredients }: { initial: RecipeFormValues
 
       <section className="rounded-3xl border border-line bg-paper p-6">
         <h2 className="text-xl text-forest-950">Foto</h2>
-        <p className="mt-1 text-sm text-muted">Use apenas fotos do próprio prato, com direito de uso. Sem foto, o site mostra a capa ilustrada.</p>
+        <p className="mt-1 text-sm text-muted">Use imagens com direito de uso. Sem imagem, o site mostra a capa ilustrada. O crédito aparece abaixo da imagem na página da receita: ao trocar por uma foto real do prato, atualize ou apague o aviso de imagem gerada por IA.</p>
         {initial.image_url && (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={initial.image_url} alt="" className="mt-3 h-32 rounded-xl object-cover" />
@@ -64,6 +64,7 @@ export function RecipeForm({ initial, ingredients }: { initial: RecipeFormValues
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           <Input type="file" name="image" accept="image/jpeg,image/png,image/webp" />
           <Input name="image_alt" defaultValue={initial.image_alt ?? ''} placeholder="Texto alternativo (descrição da foto)" />
+          <Input name="image_credit" defaultValue={initial.image_credit ?? ''} placeholder="Crédito (ex.: Foto: Ana Lima)" className="md:col-span-2" />
         </div>
         {initial.image_url && <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" name="remove_image" className="accent-forest-800" />Remover foto</label>}
       </section>

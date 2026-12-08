@@ -118,7 +118,10 @@ export default async function Page({ params }: Props) {
       </nav>
 
       <header className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
-        <RecipeCover slug={recipe.slug} title={recipe.title} tone={recipe.cover_tone} imageUrl={recipe.image_url} imageAlt={recipe.image_alt} priority className="aspect-[4/3] rounded-[2rem] shadow-lift print:hidden" sizes="(min-width: 1024px) 50vw, 100vw" />
+        <figure className="print:hidden">
+          <RecipeCover slug={recipe.slug} title={recipe.title} tone={recipe.cover_tone} imageUrl={recipe.image_url} imageAlt={recipe.image_alt} priority className="aspect-[4/3] rounded-[2rem] shadow-lift" sizes="(min-width: 1024px) 50vw, 100vw" />
+          {recipe.image_url && recipe.image_credit && <figcaption className="mt-2 px-2 text-xs text-muted">{recipe.image_credit}</figcaption>}
+        </figure>
         <div>
           <div className="flex flex-wrap gap-2">
             {evaluation?.allowed && <CompatibilityBadge score={evaluation.score} large />}
