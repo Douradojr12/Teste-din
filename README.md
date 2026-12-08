@@ -139,7 +139,9 @@ update profiles set role = 'admin' where id = (select id from auth.users where e
 ## Pendências que dependem de você
 
 - **Fotos das receitas:**
-  - Hoje cada receita tem uma capa ilustrada gerada pelo próprio site.
+  - 93 receitas têm uma imagem ilustrativa gerada por IA (`public/fotos/receitas/`), conferida contra a receita e marcada como tal abaixo da imagem.
+  - As outras 9 usam a capa ilustrada do site: crepioca de frango, omelete, cuscuz com ovo, frango cremoso, frango desfiado, banana com pasta de amendoim, crepioca doce, bolo de caneca de banana e picolé de iogurte.
+  - Ao enviar uma foto real, troque o texto do campo *Crédito* no admin.
   - Fotos reais podem ser enviadas por receita no painel admin (*Receitas → editar → Foto*).
   - Use fotos próprias ou de um banco com licença comercial; não use imagens sem licença.
 - **Textos legais:** `/termos` e `/privacidade` são modelos e precisam ser revisados por um advogado.
