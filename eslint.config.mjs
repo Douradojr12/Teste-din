@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Site do Bolinha: projeto independente, com o próprio lint.
+    "bolinha/**",
   ]),
 ]);
 

@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+/*
+ * ============================================================
+ *  IDENTIDADE VISUAL PROVISÓRIA DO BOLINHA
+ *  Para trocar as cores, edite os valores abaixo: o site inteiro acompanha.
+ *  ketchup  = cor principal (vermelho)
+ *  mostarda = cor de destaque (amarelo)
+ *  cafe     = textos e fundos escuros
+ *  creme    = fundo claro
+ *  zap      = botões de WhatsApp
+ * ============================================================
+ */
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Manrope Variable', ui-rounded, system-ui, sans-serif;
+
+  --color-creme: #fff6e9;
+  --color-papel: #fffcf7;
+  --color-massa: #f6e4c8;
+  --color-linha: #ecdcc3;
+
+  --color-cafe-950: #1c0e08;
+  --color-cafe-900: #2b1710;
+  --color-cafe-800: #3d2318;
+  --color-cafe-700: #5a3a2c;
+  --color-cafe-600: #6f4c3b;
+
+  --color-ketchup-800: #8f1a13;
+  --color-ketchup-700: #a91f16;
+  --color-ketchup-600: #c62a1f;
+  --color-ketchup-500: #e03c2c;
+  --color-ketchup-100: #fde4dc;
+
+  --color-mostarda-500: #f5a814;
+  --color-mostarda-400: #ffc23b;
+  --color-mostarda-300: #ffd772;
+  --color-mostarda-100: #fff1c9;
+
+  --color-zap-700: #11662f;
+  --color-zap-600: #157a3a;
+  --color-zap-100: #dcf5e3;
+
+  --radius-4xl: 2.25rem;
+
+  --shadow-suave: 0 1px 2px rgb(43 23 16 / 0.05), 0 10px 30px -12px rgb(43 23 16 / 0.18);
+  --shadow-alta: 0 2px 6px rgb(43 23 16 / 0.06), 0 24px 50px -18px rgb(43 23 16 / 0.35);
+
+  --animate-flutuar: flutuar 7s ease-in-out infinite;
+  --animate-pop: pop 0.28s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  --animate-pulso: pulso 2s ease-in-out infinite;
+
+  @keyframes flutuar {
+    0%, 100% { transform: translateY(0) rotate(var(--giro, 0deg)); }
+    50% { transform: translateY(-8px) rotate(var(--giro, 0deg)); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulso {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(21 122 58 / 0.45); }
+    50% { box-shadow: 0 0 0 6px rgb(21 122 58 / 0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    @apply bg-creme font-sans text-cafe-900 antialiased;
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-mostarda-400);
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+  .em-fundo-escuro :focus-visible,
+  .em-fundo-escuro:focus-visible {
+    outline-color: var(--color-mostarda-300);
+  }
+  ::selection {
+    background: var(--color-mostarda-300);
+    color: var(--color-cafe-900);
+  }
+  dialog::backdrop {
+    background: rgb(28 14 8 / 0.55);
+    backdrop-filter: blur(3px);
+  }
+}
+
+/* Padrão de bolinhas — a "assinatura" visual do Bolinha */
+@utility bolinhas {
+  background-image: radial-gradient(currentColor 1.6px, transparent 1.8px);
+  background-size: 22px 22px;
+}
+@utility titulo-secao {
+  @apply font-display text-[2rem] leading-[1.05] font-semibold text-cafe-900 sm:text-5xl;
+}
+@utility etiqueta {
+  @apply inline-flex items-center gap-2 rounded-full bg-ketchup-100 px-3 py-1 text-xs font-bold tracking-[0.12em] text-ketchup-700 uppercase;
+}
+
+/* Botões */
+@utility btn {
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold whitespace-nowrap transition duration-200 select-none active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-zap {
+  @apply btn bg-zap-600 text-white shadow-[0_8px_20px_-8px_rgb(21_122_58/0.7)] hover:-translate-y-0.5 hover:bg-zap-700;
+}
+@utility btn-ketchup {
+  @apply btn bg-ketchup-600 text-white shadow-[0_8px_20px_-8px_rgb(198_42_31/0.7)] hover:-translate-y-0.5 hover:bg-ketchup-700;
+}
+@utility btn-claro {
+  @apply btn border-2 border-cafe-900/15 bg-papel text-cafe-900 hover:-translate-y-0.5 hover:border-cafe-900/40;
+}
+@utility btn-mostarda {
+  @apply btn bg-mostarda-400 text-cafe-900 hover:-translate-y-0.5 hover:bg-mostarda-300;
+}
+@utility btn-vazado-claro {
+  @apply btn border-2 border-white/30 text-white hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/5;
+}
+
+/* ---------- Animações ao rolar (só com JS e sem "reduzir movimento") ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-revelar] {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--atraso, 0ms);
+  }
+  html.js [data-revelar].visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Respeita a preferência do sistema por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

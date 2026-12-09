@@ -1,0 +1,12 @@
+/node_modules
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+.env*
+!.env.example
+.vercel
+# Originais das fotos (pesados). Só as versões otimizadas em public/fotos vão para o git.
+/imagens/*
+!/imagens/LEIA-ME.md
