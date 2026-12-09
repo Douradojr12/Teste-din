@@ -6,10 +6,13 @@ O site é **estático**: não tem servidor, banco de dados nem cadastro. Os pedi
 
 Tecnologias: Next.js 16 (exportação estática), React 19, Tailwind CSS 4 e ícones Lucide.
 
+O visual é propositalmente simples: sem gradientes, efeito de vidro, sombras grandes, sobretítulos, chips, selos "ao vivo", emojis ou cartões com ícones coloridos. Mantenha assim ao editar.
+
 ## O que está pronto
 
 - Cabeçalho fixo com menu, botão "Pedir pelo WhatsApp" e menu compacto no celular (fecha com Esc).
-- Abertura com chamada, foto de destaque e selo "Aberto agora / Fechado agora", calculado no horário de Brasília.
+- Abertura com chamada, foto de destaque e resumo de atendimento e horários.
+- Na seção de horários, uma frase diz se está aberto agora (calculado no horário de Brasília).
 - Cardápio por categorias (Lanches, Porções e Bebidas):
   - **sem itens cadastrados** (situação atual), cada categoria tem um botão "Consultar pelo WhatsApp";
   - **com itens cadastrados**, o cliente adiciona itens, ajusta quantidades, revisa o pedido, escolhe delivery ou retirada/consumo no local, informa nome e endereço (só no delivery) e finaliza no WhatsApp com a mensagem pronta.

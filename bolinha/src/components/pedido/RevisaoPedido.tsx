@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState } from 'react';
-import { Bike, Info, Minus, Plus, Store, Trash2, X } from 'lucide-react';
+import { Minus, Plus, Trash2, X } from 'lucide-react';
 import { usePedido } from './PedidoContext';
 import { formatarPreco, linkWhatsApp } from '@/lib/contato';
 import { montarMensagemPedido, type DadosCliente, type Modalidade } from '@/lib/mensagemPedido';
@@ -66,7 +66,7 @@ export function RevisaoPedido() {
       aria-labelledby={`${id}-titulo`}
       onClose={fecharRevisao}
       onClick={(e) => e.target === ref.current && fecharRevisao()}
-      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none rounded-t-4xl bg-creme p-0 text-cafe-900 shadow-alta open:animate-pop sm:m-auto sm:max-h-[88dvh] sm:max-w-xl sm:rounded-4xl"
+      className="m-0 mt-auto max-h-[92dvh] w-full max-w-none rounded-t-3xl bg-creme p-0 text-cafe-900 open:animate-entrar sm:m-auto sm:max-h-[88dvh] sm:max-w-xl sm:rounded-3xl"
     >
       <form onSubmit={finalizar} noValidate className="flex max-h-[inherit] flex-col">
         <header className="flex items-center justify-between gap-4 border-b border-linha px-5 py-4 sm:px-7">
@@ -89,7 +89,7 @@ export function RevisaoPedido() {
             <h3 id={`${id}-itens`} className="sr-only">
               Itens
             </h3>
-            <ul className="divide-y divide-linha rounded-3xl bg-papel px-4">
+            <ul className="divide-y divide-linha rounded-2xl border border-linha bg-papel px-4">
               {linhas.map(({ item, quantidade }) => (
                 <li key={item.id} className="flex items-center gap-3 py-3.5">
                   <div className="min-w-0 flex-1">
@@ -137,15 +137,15 @@ export function RevisaoPedido() {
             <div className="mt-3 grid grid-cols-2 gap-3">
               {(
                 [
-                  { v: 'delivery', rotulo: 'Delivery', desc: 'Receber no endereço', Icone: Bike, mostrar: site.atendimento.delivery },
-                  { v: 'local', rotulo: 'No local', desc: 'Retirar ou comer aí', Icone: Store, mostrar: site.atendimento.noLocal },
+                  { v: 'delivery', rotulo: 'Delivery', desc: 'Receber no endereço', mostrar: site.atendimento.delivery },
+                  { v: 'local', rotulo: 'No local', desc: 'Retirar ou comer aí', mostrar: site.atendimento.noLocal },
                 ] as const
               )
                 .filter((o) => o.mostrar)
-                .map(({ v, rotulo, desc, Icone }) => (
+                .map(({ v, rotulo, desc }) => (
                   <label
                     key={v}
-                    className={`relative flex cursor-pointer flex-col gap-1 rounded-3xl border-2 ${tentou && erros.modalidade ? 'border-ketchup-600' : 'border-linha'} bg-papel p-4 transition hover:border-cafe-600/40 has-checked:border-ketchup-600 has-checked:bg-ketchup-100/60 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-mostarda-400`}
+                    className={`relative flex cursor-pointer flex-col gap-1 rounded-3xl border-2 ${tentou && erros.modalidade ? 'border-ketchup-600' : 'border-linha'} bg-papel p-4 transition hover:border-cafe-600/40 has-checked:border-ketchup-600 has-checked:bg-ketchup-100 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-mostarda-400`}
                   >
                     <input
                       type="radio"
@@ -156,7 +156,6 @@ export function RevisaoPedido() {
                       className="sr-only"
                       aria-describedby={tentou && erros.modalidade ? `${id}-erro-modalidade` : undefined}
                     />
-                    <Icone className="size-6 text-ketchup-600" aria-hidden="true" />
                     <span className="font-bold">{rotulo}</span>
                     <span className="text-sm text-cafe-600">{desc}</span>
                   </label>
@@ -237,8 +236,7 @@ export function RevisaoPedido() {
             </div>
           </fieldset>
 
-          <p className="flex gap-3 rounded-3xl bg-mostarda-100 p-4 text-sm leading-relaxed text-cafe-800">
-            <Info className="mt-0.5 size-5 shrink-0 text-cafe-700" aria-hidden="true" />
+          <p className="border-t border-linha pt-5 text-sm leading-relaxed text-cafe-800">
             <span>
               Ao finalizar, o WhatsApp abre com o pedido escrito para você enviar. <strong>O pedido só fica confirmado depois que o Bolinha responder</strong>, informando disponibilidade, valor total{site.atendimento.delivery ? ', taxa e prazo de entrega' : ''}. Seus dados não ficam salvos neste site.
             </span>

@@ -45,8 +45,8 @@ export function Cabecalho() {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300 ${
-        rolou || aberto ? 'bg-creme/90 shadow-[0_6px_24px_-14px_rgb(43_23_16/0.35)] backdrop-blur-md' : 'bg-creme/0'
+      className={`sticky top-0 z-50 border-b bg-creme transition-colors duration-200 ${
+        rolou || aberto ? 'border-linha' : 'border-transparent'
       }`}
     >
       <a
@@ -82,7 +82,6 @@ export function Cabecalho() {
             rel="noopener noreferrer"
             className="btn-zap hidden min-h-11 px-5 text-[0.95rem] sm:inline-flex"
           >
-            <IconeWhatsApp />
             Pedir pelo WhatsApp
             <span className="sr-only">(abre em nova aba)</span>
           </a>
@@ -92,7 +91,7 @@ export function Cabecalho() {
             onClick={() => setAberto((a) => !a)}
             aria-expanded={aberto}
             aria-controls="menu-celular"
-            className="grid size-12 place-items-center rounded-full bg-papel text-cafe-900 shadow-suave transition hover:bg-massa lg:hidden"
+            className="grid size-12 place-items-center rounded-full border-2 border-cafe-900/15 bg-papel text-cafe-900 transition-colors hover:bg-massa lg:hidden"
           >
             {aberto ? <X className="size-6" aria-hidden="true" /> : <Menu className="size-6" aria-hidden="true" />}
             <span className="sr-only">{aberto ? 'Fechar menu' : 'Abrir menu'}</span>
@@ -109,8 +108,8 @@ export function Cabecalho() {
       >
         <nav aria-label="Menu do celular">
           <ul className="flex flex-col">
-            {navegacao.map((n, i) => (
-              <li key={n.href} className="animate-pop" style={{ animationDelay: `${i * 40}ms` }}>
+            {navegacao.map((n) => (
+              <li key={n.href}>
                 <a
                   href={n.href}
                   onClick={() => setAberto(false)}

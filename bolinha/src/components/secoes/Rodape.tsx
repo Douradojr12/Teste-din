@@ -1,4 +1,4 @@
-import { Info, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { navegacao } from '@/content/navegacao';
 import { IconeInstagram } from '@/components/Icones';
 import { Logo } from '@/components/Logo';
@@ -66,8 +66,7 @@ export function Rodape() {
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
-        <p className="flex gap-2 border-t border-white/10 pt-6 text-xs leading-relaxed text-creme/65">
-          <Info className="size-4 shrink-0" aria-hidden="true" />
+        <p className="border-t border-white/10 pt-6 text-xs leading-relaxed text-creme/65">
           <span>
             Itens, preços e disponibilidade devem ser confirmados pelo WhatsApp. O pedido só é confirmado após a resposta do
             estabelecimento.{!galeriaTemFotosReais && ' Imagens meramente ilustrativas.'}

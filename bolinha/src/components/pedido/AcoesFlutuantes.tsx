@@ -28,17 +28,12 @@ export function AcoesFlutuantes() {
         <button
           type="button"
           onClick={abrirRevisao}
-          className="btn-ketchup pointer-events-auto w-full max-w-md animate-pop justify-between px-5 text-base shadow-alta"
+          className="btn-ketchup pointer-events-auto w-full max-w-md min-w-0 animate-entrar justify-between px-5 text-base"
         >
           <span className="flex items-center gap-2.5">
-            <span className="relative">
-              <ShoppingBag className="size-6" aria-hidden="true" />
-              <span className="absolute -top-1.5 -right-2 grid min-w-5 place-items-center rounded-full bg-mostarda-400 px-1 text-xs font-extrabold text-cafe-900">
-                {totalItens}
-              </span>
-            </span>
-            Revisar pedido
-            <span className="sr-only">({totalItens} {totalItens === 1 ? 'item' : 'itens'})</span>
+            <ShoppingBag className="size-5" aria-hidden="true" />
+            Ver pedido ({totalItens})
+            <span className="sr-only">{totalItens === 1 ? 'item' : 'itens'}</span>
           </span>
           {subtotal !== null && <span className="tabular-nums">{formatarPreco(subtotal)}</span>}
         </button>
@@ -53,7 +48,7 @@ export function AcoesFlutuantes() {
       href={linkWhatsApp()}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 animate-pop place-items-center rounded-full bg-zap-600 text-white shadow-alta transition hover:-translate-y-0.5 hover:bg-zap-700 active:scale-95"
+      className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 grid size-14 animate-entrar place-items-center rounded-full bg-zap-600 text-white ring-2 ring-white transition-colors hover:bg-zap-700"
       aria-label="Pedir pelo WhatsApp (abre em nova aba)"
     >
       <IconeWhatsApp className="size-7" />

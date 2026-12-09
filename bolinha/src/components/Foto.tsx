@@ -29,7 +29,7 @@ export function Foto({ foto, sizes = '100vw', className = '', prioridade = false
         className={className}
       />
       {selo && foto.provisoria && (
-        <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-full bg-cafe-950/75 px-2.5 py-1 text-[0.7rem] font-semibold text-white backdrop-blur-sm">
+        <span className="pointer-events-none absolute bottom-2.5 left-2.5 rounded-md bg-cafe-950/80 px-2 py-0.5 text-[0.7rem] font-semibold text-white">
           Imagem ilustrativa
         </span>
       )}

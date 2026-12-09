@@ -43,24 +43,13 @@
 
   --radius-4xl: 2.25rem;
 
-  --shadow-suave: 0 1px 2px rgb(43 23 16 / 0.05), 0 10px 30px -12px rgb(43 23 16 / 0.18);
-  --shadow-alta: 0 2px 6px rgb(43 23 16 / 0.06), 0 24px 50px -18px rgb(43 23 16 / 0.35);
+  --shadow-suave: 0 1px 2px rgb(43 23 16 / 0.08);
 
-  --animate-flutuar: flutuar 7s ease-in-out infinite;
-  --animate-pop: pop 0.28s cubic-bezier(0.3, 1.4, 0.5, 1) both;
-  --animate-pulso: pulso 2s ease-in-out infinite;
+  --animate-entrar: entrar 0.2s ease-out both;
 
-  @keyframes flutuar {
-    0%, 100% { transform: translateY(0) rotate(var(--giro, 0deg)); }
-    50% { transform: translateY(-8px) rotate(var(--giro, 0deg)); }
-  }
-  @keyframes pop {
-    from { opacity: 0; transform: scale(0.92); }
-    to { opacity: 1; transform: scale(1); }
-  }
-  @keyframes pulso {
-    0%, 100% { box-shadow: 0 0 0 0 rgb(21 122 58 / 0.45); }
-    50% { box-shadow: 0 0 0 6px rgb(21 122 58 / 0); }
+  @keyframes entrar {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
   }
 }
 
@@ -91,41 +80,32 @@
     color: var(--color-cafe-900);
   }
   dialog::backdrop {
-    background: rgb(28 14 8 / 0.55);
-    backdrop-filter: blur(3px);
+    background: rgb(28 14 8 / 0.6);
   }
 }
 
-/* Padrão de bolinhas — a "assinatura" visual do Bolinha */
-@utility bolinhas {
-  background-image: radial-gradient(currentColor 1.6px, transparent 1.8px);
-  background-size: 22px 22px;
-}
 @utility titulo-secao {
   @apply font-display text-[2rem] leading-[1.05] font-semibold text-cafe-900 sm:text-5xl;
-}
-@utility etiqueta {
-  @apply inline-flex items-center gap-2 rounded-full bg-ketchup-100 px-3 py-1 text-xs font-bold tracking-[0.12em] text-ketchup-700 uppercase;
 }
 
 /* Botões */
 @utility btn {
-  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold whitespace-nowrap transition duration-200 select-none active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-bold whitespace-nowrap transition-colors duration-200 select-none disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility btn-zap {
-  @apply btn bg-zap-600 text-white shadow-[0_8px_20px_-8px_rgb(21_122_58/0.7)] hover:-translate-y-0.5 hover:bg-zap-700;
+  @apply btn bg-zap-600 text-white hover:bg-zap-700;
 }
 @utility btn-ketchup {
-  @apply btn bg-ketchup-600 text-white shadow-[0_8px_20px_-8px_rgb(198_42_31/0.7)] hover:-translate-y-0.5 hover:bg-ketchup-700;
+  @apply btn bg-ketchup-600 text-white hover:bg-ketchup-700;
 }
 @utility btn-claro {
-  @apply btn border-2 border-cafe-900/15 bg-papel text-cafe-900 hover:-translate-y-0.5 hover:border-cafe-900/40;
+  @apply btn border-2 border-cafe-900/20 bg-papel text-cafe-900 hover:border-cafe-900/50;
 }
 @utility btn-mostarda {
-  @apply btn bg-mostarda-400 text-cafe-900 hover:-translate-y-0.5 hover:bg-mostarda-300;
+  @apply btn bg-mostarda-400 text-cafe-900 hover:bg-mostarda-300;
 }
 @utility btn-vazado-claro {
-  @apply btn border-2 border-white/30 text-white hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/5;
+  @apply btn border-2 border-white/50 text-white hover:border-white hover:bg-white/10;
 }
 
 /* ---------- Animações ao rolar (só com JS e sem "reduzir movimento") ---------- */

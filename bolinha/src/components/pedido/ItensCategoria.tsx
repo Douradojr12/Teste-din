@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, Minus, Plus } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { cardapio } from '@/content/cardapio';
 import { formatarPreco } from '@/lib/contato';
 import { usePedido } from './PedidoContext';
@@ -19,8 +19,8 @@ export function ItensCategoria({ categoriaId }: { categoriaId: string }) {
         return (
           <li
             key={item.id}
-            className={`flex gap-4 rounded-3xl border-2 bg-creme p-5 transition duration-300 ${
-              qtd > 0 ? 'border-ketchup-600 shadow-suave' : 'border-transparent hover:-translate-y-0.5 hover:shadow-suave'
+            className={`flex gap-4 rounded-3xl border-2 bg-creme p-5 transition-colors ${
+              qtd > 0 ? 'border-ketchup-600' : 'border-linha'
             }`}
           >
             <div className="min-w-0 flex-1">
@@ -44,11 +44,8 @@ export function ItensCategoria({ categoriaId }: { categoriaId: string }) {
                   Adicionar
                 </button>
               ) : (
-                <div className="flex flex-col items-end gap-1.5">
-                  <span className="flex items-center gap-1 text-xs font-bold text-zap-700">
-                    <Check className="size-3.5" aria-hidden="true" /> No pedido
-                  </span>
-                  <div className="flex items-center gap-1 rounded-full bg-papel p-1 shadow-suave">
+                <div>
+                  <div className="flex items-center gap-1 rounded-full border border-linha bg-papel p-1">
                     <button
                       type="button"
                       onClick={() => alterar(item.id, -1)}
