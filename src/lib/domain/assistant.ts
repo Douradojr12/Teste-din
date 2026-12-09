@@ -1,7 +1,7 @@
 // Interpretação de perguntas e busca no catálogo real.
 // O assistente NUNCA calcula ou inventa valores: tudo o que exibe vem das receitas do banco.
 
-import { evaluateRecipe, type Evaluation } from './recommend';
+import { byFit, evaluateRecipe, type Evaluation } from './recommend';
 import { GENERIC_SUBSTITUTIONS, type GenericSubstitution } from './substitutions';
 import { containsTerm, normalize } from './text';
 import type { CatalogIngredient, CatalogRecipe, UserPreferences } from './types';
@@ -169,7 +169,7 @@ export function searchCatalog(
     results = base
       .map((r) => evaluateRecipe(r, prefs, ingredients, { occasion: parsed.occasion }))
       .filter((e) => e.allowed)
-      .sort((a, b) => b.score - a.score)
+      .sort(byFit)
       .slice(0, 6);
   }
 

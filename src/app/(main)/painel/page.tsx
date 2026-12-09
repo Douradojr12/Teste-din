@@ -5,7 +5,7 @@ import { RecipeCard } from '@/components/recipe/RecipeCard';
 import { buttonClass } from '@/components/ui/Button';
 import { SectionTitle } from '@/components/ui/Card';
 import { FormMessage } from '@/components/ui/Field';
-import { recommend, type Evaluation } from '@/lib/domain/recommend';
+import { dislikeNote, recommend, type Evaluation } from '@/lib/domain/recommend';
 import { formatBRL } from '@/lib/domain/units';
 import { getHomeContent } from '@/lib/catalog';
 import { getMemberContext, occasionNow } from '@/lib/member';
@@ -16,7 +16,7 @@ function Row({ items }: { items: Evaluation[] }) {
   return (
     <div className="-mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-3 [scrollbar-width:thin] sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
       {items.map((e) => (
-        <RecipeCard key={e.recipe.id} recipe={e.recipe} score={e.score} className="w-72 shrink-0 snap-start sm:w-auto" />
+        <RecipeCard key={e.recipe.id} recipe={e.recipe} score={e.score} reason={dislikeNote(e)} className="w-72 shrink-0 snap-start sm:w-auto" />
       ))}
     </div>
   );
@@ -78,11 +78,11 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ b
       <div className="mt-14 grid gap-10 lg:grid-cols-2">
         <section>
           <SectionTitle title="Econômicas" description={`Até ${formatBRL(budgetCap)} por porção.`} action={<Link href={`/receitas?custo=${Math.ceil(budgetCap)}`} className={buttonClass('ghost', 'sm')}><Wallet className="size-4" />Mais</Link>} />
-          <div className="grid gap-4 sm:grid-cols-2">{cheap.items.map((e) => <RecipeCard key={e.recipe.id} recipe={e.recipe} score={e.score} />)}</div>
+          <div className="grid gap-4 sm:grid-cols-2">{cheap.items.map((e) => <RecipeCard key={e.recipe.id} recipe={e.recipe} score={e.score} reason={dislikeNote(e)} />)}</div>
         </section>
         <section>
           <SectionTitle title="Rápidas" description="Até 15 minutos de preparo e fogo." action={<Link href="/receitas?tempo=15" className={buttonClass('ghost', 'sm')}><Zap className="size-4" />Mais</Link>} />
-          <div className="grid gap-4 sm:grid-cols-2">{quick.items.map((e) => <RecipeCard key={e.recipe.id} recipe={e.recipe} score={e.score} />)}</div>
+          <div className="grid gap-4 sm:grid-cols-2">{quick.items.map((e) => <RecipeCard key={e.recipe.id} recipe={e.recipe} score={e.score} reason={dislikeNote(e)} />)}</div>
         </section>
       </div>
 

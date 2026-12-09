@@ -7,7 +7,7 @@ import { getPreferences, getViewer } from '@/lib/auth';
 import { getCatalogMaps } from '@/lib/catalog';
 import { applyFilters, parseFilters, sortRecipes } from '@/lib/domain/filters';
 import { METHODS, OCCASIONS } from '@/lib/domain/labels';
-import { evaluateRecipe } from '@/lib/domain/recommend';
+import { byFit, dislikeNote, evaluateRecipe } from '@/lib/domain/recommend';
 import { FilterForm } from './FilterForm';
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     hidden = list.length - allowed.length;
     if (!showBlocked) list = allowed;
   }
-  list = evals && !f.sort ? [...list].sort((a, b) => evals.get(b.id)!.score - evals.get(a.id)!.score) : sortRecipes(list, f.sort);
+  list = evals && !f.sort ? [...list].sort((a, b) => byFit(evals.get(a.id)!, evals.get(b.id)!)) : sortRecipes(list, f.sort);
 
   const cats = categories.map((c) => ({ id: c.id, label: c.name }));
   const activeCat = categories.find((c) => c.id === f.category);
@@ -76,7 +76,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
                 priority={i < 4}
                 locked={!viewer?.isSubscriber}
                 score={e?.allowed ? e.score : undefined}
-                reason={e && !e.allowed ? `⚠ ${e.blockers[0]}` : undefined}
+                reason={e && !e.allowed ? `⚠ ${e.blockers[0]}` : e ? dislikeNote(e) : undefined}
                 className={e && !e.allowed ? 'opacity-75 ring-2 ring-tomato-500/40' : undefined}
               />
             );

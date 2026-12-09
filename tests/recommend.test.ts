@@ -94,3 +94,28 @@ describe('pontuação', () => {
     expect(r.explanation).toBeTruthy();
   });
 });
+
+describe('ingredientes que a pessoa não gosta', () => {
+  const disliked = ['tofu', 'tilapia', 'pescada', 'salmao', 'atum-agua', 'alho', 'cebola', 'tomate'];
+  const p = prefs({ disliked_ingredients: disliked, liked_ingredients: ['batata', 'cenoura'] });
+  const dislikedIn = (r: (typeof recipes)[number]) => requiredIngs(r).filter((i) => disliked.includes(i.id)).length;
+
+  it('receitas sem nenhum deles vêm antes de todas as que levam algum', () => {
+    const { items } = recommend(recipes, p, ingredients);
+    const counts = items.map((e) => dislikedIn(e.recipe));
+    expect(counts).toEqual([...counts].sort((a, b) => a - b));
+    expect(counts[0]).toBe(0);
+  });
+
+  it('receita que leva um deles não ganha pontos nesse critério e avisa qual é', () => {
+    const r = recipes.find((x) => x.ingredient_ids.includes('tofu') && requiredIngs(x).some((i) => i.id === 'tofu'))!;
+    const e = evaluateRecipe(r, p, ingredients);
+    expect(e.criteria.find((c) => c.id === 'nao_gosta')!.points).toBe(0);
+    expect(e.warnings.some((w) => w.includes('tofu'))).toBe(true);
+  });
+
+  it('com muitas receitas sem esses ingredientes, as 8 primeiras sugestões não levam nenhum', () => {
+    const { items } = recommend(recipes, p, ingredients, { limit: 8 });
+    for (const e of items) expect(dislikedIn(e.recipe)).toBe(0);
+  });
+});

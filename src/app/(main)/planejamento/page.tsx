@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { buildShoppingList } from '@/lib/domain/shopping';
-import { evaluateRecipe } from '@/lib/domain/recommend';
+import { byFit, evaluateRecipe } from '@/lib/domain/recommend';
 import { addDays, isValidISODate, mondayOf, todayISO } from '@/lib/domain/week';
 import { getMemberContext } from '@/lib/member';
 import { Planner, type PlannerItem, type PlannerOption } from './Planner';
@@ -23,8 +23,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   const options: PlannerOption[] = recipes.flatMap((r) => {
     const e = evaluateRecipe(r, prefs, ingredientMap);
     if (!e.allowed) return [];
-    return [{ id: r.id, slug: r.slug, title: r.title, occasions: r.occasions, score: e.score, kcal: r.nutrition.complete ? Math.round(r.nutrition.kcal) : null, cost: r.nutrition.costComplete ? r.nutrition.cost : null, minutes: r.total_minutes }];
-  }).sort((a, b) => b.score - a.score);
+    return [{ id: r.id, slug: r.slug, title: r.title, occasions: r.occasions, score: e.score, dislikedCount: e.dislikedCount, kcal: r.nutrition.complete ? Math.round(r.nutrition.kcal) : null, cost: r.nutrition.costComplete ? r.nutrition.cost : null, minutes: r.total_minutes }];
+  }).sort(byFit).map(({ dislikedCount: _d, ...o }) => o);
 
   const list = buildShoppingList(
     (rows ?? []).flatMap((r) => {

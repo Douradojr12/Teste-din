@@ -142,6 +142,10 @@ export function PreferencesWizard({ initial, ingredients, mode }: { initial: Use
                   </button>
                 ))}
               </div>
+              <p className="mt-3 text-sm text-muted">
+                <strong className="font-semibold text-forest-900">Não gosto:</strong> a receita só é sugerida depois de todas as que não levam o ingrediente, e avisa qual é.{' '}
+                <strong className="font-semibold text-forest-900">Prefiro evitar:</strong> a receita nunca é sugerida.
+              </p>
               <div className="relative mt-4">
                 <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted" />
                 <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar ingrediente" className="pl-11" aria-label="Buscar ingrediente" />
@@ -186,6 +190,9 @@ export function PreferencesWizard({ initial, ingredients, mode }: { initial: Use
               <div className="mt-4 flex flex-wrap gap-2">
                 {RESTRICTIONS.map((r) => <Chip key={r.id} selected={p.restrictions.includes(r.id)} onClick={() => set('restrictions', toggle(p.restrictions, r.id))}>{r.label}</Chip>)}
               </div>
+              <p className="mt-3 text-sm text-muted">
+                Restrições tiram as receitas do seu cardápio. <strong className="font-semibold text-forest-900">Pescetariano</strong> não come carnes nem frango, só peixes e frutos do mar; <strong className="font-semibold text-forest-900">vegetariano</strong> não come nenhuma carne nem peixe. Se você só não gosta de algum alimento, marque em &ldquo;Não gosto&rdquo;.
+              </p>
             </section>
 
             <section className="grid gap-8 sm:grid-cols-2">

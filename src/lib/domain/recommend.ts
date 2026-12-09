@@ -24,6 +24,8 @@ export interface Evaluation {
   warnings: string[];
   criteria: Criterion[];
   score: number; // 0–100
+  /** quantos ingredientes obrigatórios a pessoa marcou que não gosta (ordena antes da pontuação) */
+  dislikedCount: number;
   /** custo por porção ajustado ao tamanho de porção preferido */
   costPerServing: number;
   portionFactor: number;
@@ -112,16 +114,17 @@ export function evaluateRecipe(
     });
   }
 
-  // Não gosta
+  // Não gosta: pesa tanto quanto "gosta". Um ingrediente obrigatório que a pessoa não gosta zera o
+  // critério (e a receita vai para depois de todas as que não levam nada disso, ver recommend()).
+  const reqD = required.filter((i) => prefs.disliked_ingredients.includes(i.id));
   if (prefs.disliked_ingredients.length) {
-    const reqD = required.filter((i) => prefs.disliked_ingredients.includes(i.id));
     const optD = optional.filter((i) => prefs.disliked_ingredients.includes(i.id));
-    const pts = Math.max(0, 15 - reqD.length * 7.5 - optD.length * 3.75);
+    const pts = reqD.length ? 0 : Math.max(15, 25 - optD.length * 5);
     criteria.push({
       id: 'nao_gosta',
       label: 'Sem ingredientes que você não gosta',
       points: pts,
-      max: 15,
+      max: 25,
       detail: reqD.length || optD.length
         ? `Leva ${[...reqD, ...optD].map((i) => i.name.toLowerCase()).join(', ')}${optD.length && !reqD.length ? ' (opcional, pode tirar)' : ''}.`
         : 'Nenhum ingrediente que você não gosta.',
@@ -229,7 +232,17 @@ export function evaluateRecipe(
   const got = criteria.reduce((s, c) => s + c.points, 0);
   const score = max ? Math.round((got / max) * 100) : 0;
 
-  return { recipe, allowed: blockers.length === 0, blockers, warnings, criteria, score, costPerServing, portionFactor };
+  return { recipe, allowed: blockers.length === 0, blockers, warnings, criteria, score, dislikedCount: reqD.length, costPerServing, portionFactor };
+}
+
+/** Ordem padrão: menos ingredientes que a pessoa não gosta primeiro, depois maior compatibilidade. */
+export function byFit(a: Pick<Evaluation, 'dislikedCount' | 'score'>, b: Pick<Evaluation, 'dislikedCount' | 'score'>): number {
+  return a.dislikedCount - b.dislikedCount || b.score - a.score;
+}
+
+/** Aviso curto para o card quando a receita leva algo que a pessoa não gosta. */
+export function dislikeNote(e: Evaluation): string | undefined {
+  return e.dislikedCount ? e.warnings.find((w) => w.endsWith('que você marcou que não gosta.')) : undefined;
 }
 
 export interface RecommendResult {
@@ -240,7 +253,8 @@ export interface RecommendResult {
 }
 
 /**
- * Ordena receitas permitidas por compatibilidade. Receitas bloqueadas nunca aparecem.
+ * Ordena receitas permitidas: primeiro as que não levam nenhum ingrediente que a pessoa não gosta
+ * (depois as com 1, 2...), e dentro de cada grupo pela compatibilidade. Receitas bloqueadas nunca aparecem.
  * Se nenhuma passar de `goodScore`, devolve as melhores alternativas seguras com uma explicação.
  */
 export function recommend(
@@ -251,7 +265,7 @@ export function recommend(
 ): RecommendResult {
   const evals = recipes.map((r) => evaluateRecipe(r, prefs, ingredients, opts));
   const allowed = evals.filter((e) => e.allowed);
-  allowed.sort((a, b) => b.score - a.score || a.recipe.active_minutes - b.recipe.active_minutes || a.recipe.title.localeCompare(b.recipe.title));
+  allowed.sort((a, b) => byFit(a, b) || a.recipe.active_minutes - b.recipe.active_minutes || a.recipe.title.localeCompare(b.recipe.title));
   const limit = opts.limit ?? allowed.length;
   const goodScore = opts.goodScore ?? 70;
   const items = allowed.slice(0, limit);
@@ -259,6 +273,9 @@ export function recommend(
   let explanation: string | null = null;
   if (!allowed.length) {
     explanation = 'Nenhuma receita do catálogo é segura para as suas alergias e restrições com estes filtros. Revise os filtros ou fale com a gente para sugerir novas receitas.';
+  } else if (prefs.disliked_ingredients.length && items.some((e) => e.dislikedCount > 0) && items.filter((e) => e.dislikedCount === 0).length < Math.min(6, items.length)) {
+    const clean = allowed.filter((e) => e.dislikedCount === 0).length;
+    explanation = `${clean === 0 ? 'Nenhuma receita' : clean === 1 ? 'Só 1 receita' : `Só ${clean} receitas`} do catálogo ${clean === 1 ? 'combina' : 'combinam'} com as suas restrições sem levar algum ingrediente que você marcou que não gosta. As outras sugestões levam o mínimo possível deles, e cada uma mostra qual é.`;
   } else if (items.length && items[0].score < goodScore) {
     // Quais critérios mais falharam entre as melhores opções
     const fails = new Map<string, { label: string; count: number }>();
