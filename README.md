@@ -131,16 +131,17 @@ update profiles set role = 'admin' where id = (select id from auth.users where e
    - A URL de retorno é `https://SEU-DOMINIO/assinar/retorno`. Ela precisa ser pública e usar https.
    - Teste com contas de teste do Mercado Pago (comprador e vendedor) antes de vender.
    - Estornos e o direito de arrependimento de 7 dias (CDC) são feitos no painel do Mercado Pago.
-4. **Assinaturas vencidas:** `expire_subscriptions()` roda quando o painel admin é aberto.
+4. **Atualizar receitas pelo seed:** depois de carregar um `supabase/seed.sql` novo no banco de produção, limpe o cache de dados da Vercel (`npx vercel cache purge --type data`). Senão o site continua mostrando o catálogo antigo por até 1 hora. Alterações feitas pelo painel admin já limpam o cache sozinhas.
+5. **Assinaturas vencidas:** `expire_subscriptions()` roda quando o painel admin é aberto.
    - Para rodar todo dia, agende `select expire_subscriptions();` com o pg_cron do Supabase.
    - O acesso já é negado após o fim do período mesmo sem essa rotina, porque a verificação é feita pela data.
-5. **IA (opcional):** defina `AI_API_KEY` com uma chave da API da Anthropic. O modelo padrão é `claude-opus-5-5` (`AI_MODEL`).
+6. **IA (opcional):** defina `AI_API_KEY` com uma chave da API da Anthropic. O modelo padrão é `claude-opus-5-5` (`AI_MODEL`).
 
 ## Pendências que dependem de você
 
 - **Fotos das receitas:**
-  - 93 receitas têm uma imagem ilustrativa gerada por IA (`public/fotos/receitas/`), conferida contra a receita e marcada como tal abaixo da imagem.
-  - As outras 9 usam a capa ilustrada do site: crepioca de frango, omelete, cuscuz com ovo, frango cremoso, frango desfiado, banana com pasta de amendoim, crepioca doce, bolo de caneca de banana e picolé de iogurte.
+  - 108 receitas têm uma imagem ilustrativa gerada por IA (`public/fotos/receitas/`), conferida contra a receita e marcada como tal abaixo da imagem.
+  - As outras 13 usam a capa ilustrada do site: crepioca de frango, omelete, cuscuz com ovo, frango cremoso, frango desfiado, banana com pasta de amendoim, crepioca doce, bolo de caneca de banana, picolé de iogurte, crepioca de cenoura, frango em cubos com cenoura, frango grelhado com batata e cenoura e salada de frutas com laranja.
   - Ao enviar uma foto real, troque o texto do campo *Crédito* no admin.
   - Fotos reais podem ser enviadas por receita no painel admin (*Receitas → editar → Foto*).
   - Use fotos próprias ou de um banco com licença comercial; não use imagens sem licença.
